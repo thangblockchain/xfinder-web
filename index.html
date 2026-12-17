@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XFinder for macOS · Native Dynamic Island and Command Palette</title>
+  <meta name="description" content="XFinder turns the MacBook notch into an instant workspace with a sub millisecond Rust core, instant clipboard paste, AI agent quota rings, and a native Command Palette.">
+  <meta property="og:title" content="XFinder for macOS · Native Dynamic Island and Command Palette">
+  <meta property="og:description" content="Built in Swift 6 and Rust for Apple Silicon. 27 MB binary, 41.2 MB RAM footprint, zero WebKit overhead, and 100 percent local privacy.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./assets/styles.990c883847.css">
+</head>
+<body>
+  <a class="skip-link button-sm" href="#main-content">Skip to main content</a>
+
+  <header class="nav-wrap">
+    <nav class="floating-nav" aria-label="Primary">
+      <a class="brand-mark title-4" href="#top" aria-current="true">
+        <span class="brand-badge" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="6"></circle>
+            <path d="M16 16l4.5 4.5"></path>
+          </svg>
+        </span>
+        <span>XFinder</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link title-4" href="#benefits">Benefits</a>
+        <a class="nav-link title-4" href="#workflow">How it works</a>
+        <a class="nav-link title-4" href="#benchmarks">Benchmarks</a>
+        <a class="nav-link title-4" href="#faq">FAQ</a>
+      </div>
+      <a class="btn btn-primary button-sm nav-cta-desktop" href="#download">Download for macOS</a>
+      <button id="mobile-menu-toggle" class="mobile-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu-panel">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="mobile-menu-panel" class="mobile-panel" role="dialog" aria-label="Mobile navigation">
+    <a class="heading-5" href="#benefits">Benefits</a>
+    <a class="heading-5" href="#workflow">How it works</a>
+    <a class="heading-5" href="#benchmarks">Benchmarks</a>
+    <a class="heading-5" href="#faq">FAQ</a>
+    <a class="btn btn-primary button-md" href="#download" style="width: fit-content;">Download for macOS</a>
+  </div>
+
+  <main id="main-content">
+    <section id="top" class="hero container">
+      <div class="hero-header">
+        <span class="caption-3 eyebrow">macOS 14+ · Apple Silicon arm64</span>
+        <h1 class="heading-1 hero-gradient-text">
+          Command your Mac<br>
+          from the notch without<br>
+          bloated background apps
+        </h1>
+        <p class="body-3 hero-sub">
+          XFinder replaces five separate menu bar utilities with one Swift 6 and Rust binary. Paste clipboard history in a single click, monitor live AI agent quotas, stage files by shaking your cursor, and launch apps in microseconds.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary button-md" href="#download">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <path d="M7 10l5 5 5-5"></path>
+              <path d="M5 21h14"></path>
+            </svg>
+            <span>Download XFinder v1.4</span>
+          </a>
+        </div>
+        <div class="proof-strip caption-1">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>27 MB native binary</span>
+          <span>·</span>
+          <span>41.2 MB live RAM</span>
+          <span>·</span>
+          <span>3,742 automated verification checks</span>
+        </div>
+      </div>
+
+      <div class="notch-stage reveal-block" aria-label="Interactive Dynamic Island preview">
+        <div class="notch-shell">
+          <div class="notch-topbar">
+            <div class="notch-tabs" role="tablist" aria-label="Dynamic Island tabs">
+              <button class="tab-btn button-sm" type="button" role="tab" aria-selected="true" data-notch-tab="home">Home</button>
+              <button class="tab-btn button-sm" type="button" role="tab" aria-selected="false" data-notch-tab="devtools">Dev tools</button>
+              <button class="tab-btn button-sm" type="button" role="tab" aria-selected="false" data-notch-tab="tray">File tray</button>
+              <button class="tab-btn button-sm" type="button" role="tab" aria-selected="false" data-notch-tab="clipboard">Clipboard</button>
+              <button class="tab-btn button-sm" type="button" role="tab" aria-selected="false" data-notch-tab="system">System</button>
+            </div>
+            <div class="telemetry-pill caption-4 mono">
+              <span>CPU 8%</span>
+              <span>·</span>
+              <span>RAM 41 MB</span>
+              <span>·</span>
+              <span>BAT 94%</span>
+            </div>
+          </div>
+          <div id="notch-card-grid" class="notch-cards"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tagline-section container" aria-label="Core engineering philosophy">
+      <div id="tagline-reveal" class="tagline-copy heading-3">
+        <span class="reveal-word">Every</span>
+        <span class="reveal-word">surface</span>
+        <span class="reveal-word">renders</span>
+        <span class="reveal-word">in</span>
+        <span class="reveal-word">native</span>
+        <span class="reveal-word">AppKit</span>
+        <span class="reveal-word">and</span>
+        <span class="reveal-word">SwiftUI</span>
+        <span class="reveal-word">backed</span>
+        <span class="reveal-word">by</span>
+        <span class="reveal-word">a</span>
+        <span class="reveal-word">zero</span>
+        <span class="reveal-word">unsafe</span>
+        <span class="reveal-word">Rust</span>
+        <span class="reveal-word">engine,</span>
+        <span class="reveal-word">keeping</span>
+        <span class="reveal-word">your</span>
+        <span class="reveal-word">clipboard,</span>
+        <span class="reveal-word">files,</span>
+        <span class="reveal-word">and</span>
+        <span class="reveal-word">tokens</span>
+        <span class="reveal-word">strictly</span>
+        <span class="reveal-word">on</span>
+        <span class="reveal-word">your</span>
+        <span class="reveal-word">Mac.</span>
+      </div>
+    </section>
+
+    <section id="benefits" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal-block">
+          <span class="caption-3 eyebrow">Outcome driven design</span>
+          <h2 class="heading-2">Five daily tools unified into one fast surface</h2>
+          <p class="body-3" style="color: var(--fg-secondary);">
+            Running separate Electron utilities for clipboard history, file shelves, AI quota tracking, and window snapping drains battery and eats gigabytes of memory. XFinder handles all five inside a single 41.2 MB footprint.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="8" y="4" width="8" height="4" rx="1"></rect>
+                <path d="M16 6h2a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">One click direct paste</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Paste straight into any active chat or code editor</strong> without extra confirmation steps. Password managers and credit card numbers are skipped before touching disk.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M12 3a9 9 0 1 0 9 9"></path>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">Detachable focus timer</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Drag the timer card out of the notch</strong> to float it anywhere on your screen across seven distinct visual themes, then drop it back into the card rail when finished.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M12 8v4l2.5 2.5"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">Live AI agent quota rings</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Track Antigravity, Codex, and Claude usage in real time</strong> via local loopback discovery and transcript delta scanning, complete with 5 hour burn rate forecasts.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+                <path d="M7 10l5 5 5-5"></path>
+                <path d="M12 15V3"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">Shake to drop floating shelf</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Shake any dragged file in Finder</strong> to summon a 276 by 228 pt floating drop shelf right under your pointer without pulling down the main notch bar.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M5 12h14"></path>
+                <path d="M13 6l6 6-6 6"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">Sub millisecond Command Palette</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Rank apps, files, math, and 16 window snap layouts</strong> through a Rust SoA arena engine that folds Vietnamese diacritics and responds instantly on keystroke.
+            </p>
+          </article>
+
+          <article class="feature-card reveal-block">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="4" y="11" width="16" height="9" rx="2"></rect>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="title-2">Hardened local security</h3>
+            <p class="body-6" style="color: var(--fg-secondary);">
+              <strong>Zero cloud telemetry and strict 0600 disk isolation</strong> for SQLite clipboard history, AES 256 APFS sparsebundle folder vaults, and Noise XX LAN device pairing.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section container">
+      <div class="section-head reveal-block">
+        <span class="caption-3 eyebrow">Three step setup</span>
+        <h2 class="heading-2">Ready in under sixty seconds</h2>
+      </div>
+      <div class="grid-3">
+        <article class="feature-card reveal-block">
+          <span class="step-number caption-3 mono">01</span>
+          <h3 class="title-2">Move XFinder to Applications</h3>
+          <p class="body-6" style="color: var(--fg-secondary);">
+            Download the signed arm64 bundle and drag XFinder.app into your Applications folder on any Apple Silicon Mac running macOS 14 or newer.
+          </p>
+        </article>
+        <article class="feature-card reveal-block">
+          <span class="step-number caption-3 mono">02</span>
+          <h3 class="title-2">Press Option + Space</h3>
+          <p class="body-6" style="color: var(--fg-secondary);">
+            Expand the Dynamic Island from anywhere or rest your pointer at the top notch edge. Use Cmd + K for the Command Palette and Cmd + Shift + V for instant paste.
+          </p>
+        </article>
+        <article class="feature-card reveal-block">
+          <span class="step-number caption-3 mono">03</span>
+          <h3 class="title-2">Arrange your card rail</h3>
+          <p class="body-6" style="color: var(--fg-secondary);">
+            Click Edit in the notch header to reorder widgets, toggle cards across 35 native modules, or configure shortcuts directly inside the unified notch settings view.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="benchmarks" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal-block">
+          <span class="caption-3 eyebrow">Measured performance</span>
+          <h2 class="heading-2">Engineered for zero idle drain</h2>
+          <p class="body-3" style="color: var(--fg-secondary);">
+            Every number below is measured directly on Apple Silicon hardware from the stripped Release build and automated gate suite.
+          </p>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-card reveal-block">
+            <span class="heading-3 mono">41.2 MB</span>
+            <span class="title-4">Physical RAM footprint</span>
+            <span class="caption-5" style="color: var(--fg-muted);">Measured live via macOS vmmap summary</span>
+          </div>
+          <div class="metric-card reveal-block">
+            <span class="heading-3 mono">27 MB</span>
+            <span class="title-4">Stripped arm64 binary</span>
+            <span class="caption-5" style="color: var(--fg-muted);">Swift 6 WMO linked with libxfinder_core.a</span>
+          </div>
+          <div class="metric-card reveal-block">
+            <span class="heading-3 mono">0 MB</span>
+            <span class="title-4">Embedded WebKit views</span>
+            <span class="caption-5" style="color: var(--fg-muted);">100 percent native SwiftUI and AppKit UI</span>
+          </div>
+          <div class="metric-card reveal-block">
+            <span class="heading-3 mono">3,742</span>
+            <span class="title-4">Passing unit tests</span>
+            <span class="caption-5" style="color: var(--fg-muted);">3,702 Swift checks plus 40 Rust crate checks</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section container">
+      <div class="section-head reveal-block">
+        <span class="caption-3 eyebrow">Questions and answers</span>
+        <h2 class="heading-2">Everything you should know before installing</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="true" aria-controls="faq-1">
+            <span>Does XFinder send clipboard history or files to any cloud server?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-1" class="faq-answer body-6">
+            No. XFinder has zero cloud database, zero analytics trackers, and zero external telemetry accounts. Clipboard history stays inside your local Application Support folder under strict 0700 directory and 0600 file permissions.
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="false" aria-controls="faq-2">
+            <span>Does it work on external monitors without a physical camera notch?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-2" class="faq-answer body-6" hidden>
+            Yes. On displays without a hardware notch, XFinder renders a compact top centered pill flush with the menu bar edge and supports target display pinning plus vertical pixel offset tuning.
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="false" aria-controls="faq-3">
+            <span>Which AI coding agents are supported in the AI usage monitor?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-3" class="faq-answer body-6" hidden>
+            XFinder reads live quota pools and token totals locally for Antigravity, Codex, and Claude Code without transmitting your prompts or API keys anywhere.
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="false" aria-controls="faq-4">
+            <span>How does Folder Lock protect private directories?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-4" class="faq-answer body-6" hidden>
+            Instead of hiding folders with reversible file flags, XFinder builds a real AES 256 encrypted APFS sparsebundle through macOS hdiutil and verifies the mounted contents before moving the original folder to Trash.
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="false" aria-controls="faq-5">
+            <span>What happens to battery life when XFinder runs all day?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-5" class="faq-answer body-6" hidden>
+            Monitors are event driven and stop completely when the notch is collapsed. Pasteboard checks back off automatically on idle and Vision OCR runs inside a short lived worker process so memory returns to the OS immediately.
+          </div>
+        </div>
+
+        <div class="faq-item reveal-block">
+          <button class="faq-trigger title-3" type="button" aria-expanded="false" aria-controls="faq-6">
+            <span>Which Macs and macOS versions are supported?</span>
+            <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"></path></svg>
+          </button>
+          <div id="faq-6" class="faq-answer body-6" hidden>
+            XFinder is compiled natively for Apple Silicon arm64 Macs (M1, M2, M3, M4, and newer) running macOS 14 Sonoma through macOS 27.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section container">
+      <div class="cta-box reveal-block">
+        <span class="caption-3 eyebrow">Free local build · No account required</span>
+        <h2 class="heading-2">Install XFinder on your Apple Silicon Mac</h2>
+        <p class="body-3" style="color: var(--fg-secondary); max-width: 680px;">
+          No subscription login, no cloud sync lock in, and full offline functionality from the first launch. Remove it anytime by dragging XFinder.app to Trash.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary button-md" href="./downloads/XFinder-1.4.0-arm64.zip" download>Download XFinder v1.4 (arm64)</a>
+        </div>
+        <div id="download-verify" class="code-strip caption-4 mono">
+          <span>codesign --verify --strict --verbose=1 /Applications/XFinder.app</span>
+          <button id="copy-verify-cmd" class="btn btn-secondary button-sm" type="button">Copy verify command</button>
+        </div>
+        <p id="copy-verify-status" class="caption-2" style="color: var(--fg-muted);" aria-live="polite">
+          SHA 256 zip digest: 738bc4a02ad9f5f79c48ca2564cc379bc91c97e0c89bca7230785b3076dbd22b
+        </p>
+      </div>
+    </section>
+
+    <section id="privacy" class="section container" style="padding-top: var(--space-400); padding-bottom: var(--space-400);">
+      <div class="grid-2">
+        <article class="feature-card">
+          <h3 class="title-3">Privacy policy</h3>
+          <p class="body-6" style="color: var(--fg-secondary);">
+            XFinder processes clipboard records, file trees, OCR text, and local AI quota logs exclusively on your device. Optional API keys for third party services are stored only in your macOS login Keychain with ThisDeviceOnly protection.
+          </p>
+        </article>
+        <article id="terms" class="feature-card">
+          <h3 class="title-3">Terms of use</h3>
+          <p class="body-6" style="color: var(--fg-secondary);">
+            XFinder is provided for macOS desktop productivity. Source code remains proprietary in a private repository while this public site distributes the arm64 installer zip.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner caption-2">
+      <span>XFinder for macOS · Native Swift 6 and Rust</span>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <a href="#privacy">Privacy policy</a>
+        <a href="#terms">Terms of use</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.90073990ff.js" defer></script>
+</body>
+</html>
